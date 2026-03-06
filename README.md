@@ -35,10 +35,13 @@ spot.power_off()                                    # Return to rest
 
 ```
 .
-├── robot2.py                  # Core kinematics class
-├── spotPython4.blend          # Blender scene with Spot mesh + rig
-├── spot_twist2_edited.jpg     # Twist pose visualization
-├── spot-blender_example.JPG   # Blender workspace screenshot
+├── robot2.py              # Core kinematics class
+├── spotPython4.blend      # Blender scene with Spot mesh + rig
+├── images/
+│   ├── spot_twist2.png              # Twist pose in Blender
+│   ├── spot-blender_example.JPG     # Blender workspace screenshot
+│   ├── ik_workspace.png             # IK solutions + reachable workspace
+│   └── body_poses.png               # Body pose configurations
 └── README.md
 ```
 
@@ -73,10 +76,22 @@ The script builds 3D transformation matrices for each body segment using Blender
 
 This mirrors the forward kinematics stack used in real robot control software (e.g., Boston Dynamics Spot SDK).
 
-## Screenshots
+## Visualizations
 
-![Spot twist pose](spot_twist2_edited.jpg)
-![Blender workspace](spot-blender_example.JPG)
+### Blender Simulation
+![Spot twist pose](images/spot_twist2.png)
+*Spot executing a body twist pose — body yaw/roll/pitch controlled via transformation matrix chain*
+
+![Blender workspace](images/spot-blender_example.JPG)
+*Blender scripting environment: 3D viewport + Python console for real-time kinematic control*
+
+### Inverse Kinematics Analysis
+![IK Workspace](images/ik_workspace.png)
+*Left: IK solutions for 4 foot target positions (standing, crouch, step forward/back) · Right: full reachable workspace of the 2-link leg (max reach = 6 Blender units)*
+
+### Body Pose Configurations
+![Body Poses](images/body_poses.png)
+*Three programmatic body poses — power_off (sitting), crouch (low stance), pose1 (yaw=0.4 rad) — each computed via homogeneous transform matrices*
 
 ## Relevance to AI / Robotics Roles
 
